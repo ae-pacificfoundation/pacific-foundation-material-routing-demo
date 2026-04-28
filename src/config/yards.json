@@ -1,0 +1,84 @@
+{
+  "yards": [
+    {
+      "id": "WA_YARD",
+      "name": "WA Yard",
+      "state": "WA",
+      "defaultHandlingCost": 450,
+      "transferCostByJobState": {
+        "WA": 400,
+        "OR": 2100,
+        "CA": 6200,
+        "ID": 3800,
+        "UT": 7200,
+        "WY": 7600,
+        "MT": 6600,
+        "HI": 14500
+      }
+    },
+    {
+      "id": "OR_GRESHAM",
+      "name": "OR Yard - Gresham",
+      "state": "OR",
+      "defaultHandlingCost": 250,
+      "transferCostByJobState": {
+        "WA": 1800,
+        "OR": 350,
+        "CA": 5400,
+        "ID": 1800,
+        "UT": 5200,
+        "WY": 5600,
+        "MT": 4500,
+        "HI": 13200
+      }
+    },
+    {
+      "id": "OR_RUFUS",
+      "name": "OR Yard - Rufus",
+      "state": "OR",
+      "defaultHandlingCost": 250,
+      "transferCostByJobState": {
+        "WA": 1700,
+        "OR": 500,
+        "CA": 5700,
+        "ID": 1200,
+        "UT": 4800,
+        "WY": 5100,
+        "MT": 3900,
+        "HI": 13500
+      }
+    },
+    {
+      "id": "ID_YARD",
+      "name": "ID Yard",
+      "state": "ID",
+      "defaultHandlingCost": 350,
+      "transferCostByJobState": {
+        "WA": 4400,
+        "OR": 2400,
+        "CA": 6400,
+        "ID": 5200,
+        "UT": 2600,
+        "WY": 3100,
+        "MT": 2800,
+        "HI": 15000
+      }
+    },
+    {
+      "id": "HI_YARD",
+      "name": "HI Yard",
+      "state": "HI",
+      "defaultHandlingCost": 950,
+      "transferCostByJobState": {
+        "WA": 16000,
+        "OR": 15000,
+        "CA": 13600,
+        "ID": 15800,
+        "UT": 14900,
+        "WY": 15400,
+        "MT": 16500,
+        "HI": 600
+      }
+    }
+  ]
+}

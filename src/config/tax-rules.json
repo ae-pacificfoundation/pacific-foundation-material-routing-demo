@@ -1,0 +1,163 @@
+{
+  "effectiveDate": "2026-04-28",
+  "disclaimer": "Estimator tool only. Accounting owns final tax treatment, exemption decisions, rate updates, and override approvals.",
+  "thresholds": {
+    "highValueOrder": 50000,
+    "taxSavingsReview": 1000,
+    "riskReviewScore": 45
+  },
+  "supportedRoutingStates": ["WA", "OR", "ID", "CA", "HI", "UT", "WY", "MT"],
+  "states": {
+    "WA": {
+      "name": "Washington",
+      "baseSalesTaxRate": 0.065,
+      "useTaxRate": 0.065,
+      "hasGeneralSalesTax": true,
+      "creditForOtherStateTax": true,
+      "rateNote": "State rate only; local rates vary by delivery/use location.",
+      "sourceUrl": "https://dor.wa.gov/taxes-rates/retail-sales-tax"
+    },
+    "OR": {
+      "name": "Oregon",
+      "baseSalesTaxRate": 0,
+      "useTaxRate": 0,
+      "hasGeneralSalesTax": false,
+      "creditForOtherStateTax": false,
+      "rateNote": "No general sales or use/transaction tax; exceptions may apply.",
+      "sourceUrl": "https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx"
+    },
+    "ID": {
+      "name": "Idaho",
+      "baseSalesTaxRate": 0.06,
+      "useTaxRate": 0.06,
+      "hasGeneralSalesTax": true,
+      "creditForOtherStateTax": true,
+      "rateNote": "State sales and use tax rate; Idaho use tax may apply to materials used or stored in Idaho.",
+      "sourceUrl": "https://tax.idaho.gov/taxes/sales-use/online-guide/"
+    },
+    "CA": {
+      "name": "California",
+      "baseSalesTaxRate": 0.0725,
+      "useTaxRate": 0.0725,
+      "hasGeneralSalesTax": true,
+      "creditForOtherStateTax": true,
+      "rateNote": "Statewide base rate only; district taxes vary.",
+      "sourceUrl": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm"
+    },
+    "HI": {
+      "name": "Hawaii",
+      "baseSalesTaxRate": 0.04,
+      "useTaxRate": 0.04,
+      "hasGeneralSalesTax": true,
+      "creditForOtherStateTax": true,
+      "rateNote": "Uses Hawaii GET-style treatment; accounting review required for imports.",
+      "sourceUrl": "https://tax.hawaii.gov/geninfo/get/"
+    },
+    "UT": {
+      "name": "Utah",
+      "baseSalesTaxRate": 0.061,
+      "useTaxRate": 0.061,
+      "hasGeneralSalesTax": true,
+      "creditForOtherStateTax": true,
+      "rateNote": "Statewide combined base assumption only; local and special rates vary.",
+      "sourceUrl": "https://tax.utah.gov/sales/rates"
+    },
+    "WY": {
+      "name": "Wyoming",
+      "baseSalesTaxRate": 0.04,
+      "useTaxRate": 0.04,
+      "hasGeneralSalesTax": true,
+      "creditForOtherStateTax": true,
+      "rateNote": "State rate only; local rates vary.",
+      "sourceUrl": "https://revenue.wyo.gov/sales-use-tax"
+    },
+    "MT": {
+      "name": "Montana",
+      "baseSalesTaxRate": 0,
+      "useTaxRate": 0,
+      "hasGeneralSalesTax": false,
+      "creditForOtherStateTax": false,
+      "rateNote": "No general statewide sales tax; resort/local exceptions may apply.",
+      "sourceUrl": "https://revenue.mt.gov/taxes/general-sales-tax"
+    }
+  },
+  "vendorOriginStates": {
+    "AL": { "name": "Alabama" },
+    "AK": { "name": "Alaska" },
+    "AZ": { "name": "Arizona" },
+    "AR": { "name": "Arkansas" },
+    "CA": { "name": "California" },
+    "CO": { "name": "Colorado" },
+    "CT": { "name": "Connecticut" },
+    "DE": { "name": "Delaware" },
+    "FL": { "name": "Florida" },
+    "GA": { "name": "Georgia" },
+    "HI": { "name": "Hawaii" },
+    "ID": { "name": "Idaho" },
+    "IL": { "name": "Illinois" },
+    "IN": { "name": "Indiana" },
+    "IA": { "name": "Iowa" },
+    "KS": { "name": "Kansas" },
+    "KY": { "name": "Kentucky" },
+    "LA": { "name": "Louisiana" },
+    "ME": { "name": "Maine" },
+    "MD": { "name": "Maryland" },
+    "MA": { "name": "Massachusetts" },
+    "MI": { "name": "Michigan" },
+    "MN": { "name": "Minnesota" },
+    "MS": { "name": "Mississippi" },
+    "MO": { "name": "Missouri" },
+    "MT": { "name": "Montana" },
+    "NE": { "name": "Nebraska" },
+    "NV": { "name": "Nevada" },
+    "NH": { "name": "New Hampshire" },
+    "NJ": { "name": "New Jersey" },
+    "NM": { "name": "New Mexico" },
+    "NY": { "name": "New York" },
+    "NC": { "name": "North Carolina" },
+    "ND": { "name": "North Dakota" },
+    "OH": { "name": "Ohio" },
+    "OK": { "name": "Oklahoma" },
+    "OR": { "name": "Oregon" },
+    "PA": { "name": "Pennsylvania" },
+    "RI": { "name": "Rhode Island" },
+    "SC": { "name": "South Carolina" },
+    "SD": { "name": "South Dakota" },
+    "TN": { "name": "Tennessee" },
+    "TX": { "name": "Texas" },
+    "UT": { "name": "Utah" },
+    "VT": { "name": "Vermont" },
+    "VA": { "name": "Virginia" },
+    "WA": { "name": "Washington" },
+    "WV": { "name": "West Virginia" },
+    "WI": { "name": "Wisconsin" },
+    "WY": { "name": "Wyoming" }
+  },
+  "documentationRules": {
+    "outOfStateDelivery": [
+      "Purchase order showing destination and route intent",
+      "Bill of lading, waybill, or trip sheet showing out-of-state delivery",
+      "Receiving record signed at the yard or job destination",
+      "Internal transfer log for owned-truck movement"
+    ],
+    "washingtonOutbound": [
+      "Contract or agreement showing out-of-state delivery",
+      "For-hire carrier waybill or bill of lading, or owned-equipment trip sheet",
+      "Purchaser acknowledgement of receipt outside Washington"
+    ],
+    "idahoUseTax": [
+      "Invoice showing sales tax charged or not charged",
+      "Use-tax accrual or exemption support",
+      "Evidence of tax paid to another state if claiming credit"
+    ],
+    "accountingReview": [
+      "Accounting approval note",
+      "Exemption certificate or reason code if applicable",
+      "Final decision packet attached to purchase record"
+    ],
+    "vendorOrigin": [
+      "Vendor quote showing origin state, delivery terms, and ship-to destination",
+      "Confirm whether vendor pickup, title transfer, or possession occurs before delivery to selected ship-to location"
+    ]
+  }
+}

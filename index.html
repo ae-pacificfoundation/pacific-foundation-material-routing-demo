@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pacific Foundation Material Routing</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Pacific Foundation</p>
+          <h1>Material Routing Decision Tool</h1>
+        </div>
+        <div class="status-pill" id="reviewStatus">Ready</div>
+      </header>
+
+      <section class="workspace">
+        <form id="routingForm" class="input-panel">
+          <div class="section-heading">
+            <h2>Order Inputs</h2>
+            <button type="button" id="resetButton" class="secondary-button">Reset</button>
+          </div>
+
+          <label>
+            Job name
+            <input name="jobName" placeholder="e.g. Boise warehouse" />
+          </label>
+
+          <label>
+            Vendor name
+            <input name="vendorName" placeholder="e.g. Acme Materials" />
+          </label>
+
+          <label>
+            Job state
+            <select name="jobState" required></select>
+          </label>
+
+          <label>
+            Job ZIP
+            <input name="jobZip" inputmode="numeric" pattern="[0-9]{5}" maxlength="10" placeholder="e.g. 83702" />
+          </label>
+
+          <label>
+            Order value
+            <input name="orderValue" class="currency-input" inputmode="decimal" placeholder="e.g. $190,000" required />
+          </label>
+
+          <label>
+            Order category
+            <select name="orderCategory">
+              <option value="construction-materials">Construction materials</option>
+              <option value="asset">Asset / equipment</option>
+            </select>
+          </label>
+
+          <label>
+            Vendor origin
+            <select name="vendorOriginState" required></select>
+          </label>
+
+          <label>
+            Seller tax collection
+            <select name="sellerCollectsTax">
+              <option value="true">Seller collects tax when applicable</option>
+              <option value="false">Seller does not collect tax</option>
+            </select>
+          </label>
+
+          <label>
+            Override seller tax rate (%)
+            <input name="sellerTaxRate" type="number" min="0" max="15" step="0.001" placeholder="Auto by route" />
+          </label>
+
+          <label>
+            <span class="label-title">
+              Direct-to-job cost
+              <span class="inline-tooltip" tabindex="0" data-tooltip="Cost to ship or mobilize directly to the job. This only affects the Direct to job route row unless that route becomes the recommendation. Yard routes use their own Transfer plus Handling fields.">i</span>
+            </span>
+            <input name="directShipCost" class="currency-input" inputmode="decimal" placeholder="e.g. $6,500" />
+          </label>
+
+          <label>
+            Transport mode
+            <select name="transportMode">
+              <option value="owned-truck">Owned truck</option>
+              <option value="third-party">Third-party carrier</option>
+              <option value="vendor-direct">Vendor direct</option>
+            </select>
+          </label>
+
+          <label>
+            Project type
+            <select name="projectType">
+              <option value="commercial">Commercial</option>
+              <option value="federal">Federal</option>
+              <option value="tribal">Tribal</option>
+              <option value="agricultural">Agricultural</option>
+              <option value="production">Production</option>
+              <option value="resale">Resale</option>
+              <option value="customer-exempt">Customer exempt</option>
+            </select>
+          </label>
+
+          <label class="check-row">
+            <input name="proofOfOutOfStateDelivery" type="checkbox" checked />
+            Proof of out-of-state delivery available
+          </label>
+
+          <div class="section-heading">
+            <h2>Candidate Yards</h2>
+          </div>
+          <p class="field-note">Candidate yard costs estimate mobilizing from that yard to the jobsite.</p>
+          <div id="yardOptions" class="yard-options"></div>
+
+          <details class="manual-route">
+            <summary>Manual route</summary>
+            <label class="check-row">
+              <input name="manualEnabled" type="checkbox" />
+              Include manual route
+            </label>
+            <label>
+              Route name
+              <input name="manualName" placeholder="e.g. Custom yard" />
+            </label>
+            <label>
+              Ship-to state
+              <select name="manualState"></select>
+            </label>
+            <label>
+              Transfer cost
+              <input name="manualTransferCost" class="currency-input" inputmode="decimal" placeholder="e.g. $1,200" />
+            </label>
+            <label>
+              Handling cost
+              <input name="manualHandlingCost" class="currency-input" inputmode="decimal" placeholder="e.g. $250" />
+            </label>
+          </details>
+
+          <div class="section-heading">
+            <h2>Accounting Override</h2>
+          </div>
+          <label>
+            Status
+            <select name="overrideStatus">
+              <option value="none">None</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="needs documentation">Needs documentation</option>
+              <option value="tax advice required">Tax advice required</option>
+            </select>
+          </label>
+          <label>
+            Override reason
+            <textarea name="overrideReason" rows="3"></textarea>
+          </label>
+        </form>
+
+        <section class="results-panel">
+          <div class="recommendation-band">
+            <div>
+              <p class="eyebrow">Recommended route</p>
+              <h2 id="recommendationTitle">Calculating...</h2>
+              <div id="routePath" class="route-path"></div>
+            </div>
+            <button type="button" id="exportButton" class="primary-button">Export packet</button>
+          </div>
+
+          <div id="metricGrid" class="metric-grid"></div>
+          <div id="recommendationExplanation" class="explanation"></div>
+
+          <div class="section-heading">
+            <h2>Route Comparison</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Invoice tax</th>
+                  <th>Use-tax exposure</th>
+                  <th>Logistics</th>
+                  <th>Total expected</th>
+                </tr>
+              </thead>
+              <tbody id="routesTable"></tbody>
+            </table>
+          </div>
+
+          <div class="two-column">
+            <section>
+              <div class="section-heading">
+                <h2>Review Flags</h2>
+              </div>
+              <div id="reviewFlags" class="flag-list"></div>
+            </section>
+            <section>
+              <div class="section-heading">
+                <h2>Required Backup</h2>
+              </div>
+              <ul id="documentationList" class="doc-list"></ul>
+            </section>
+          </div>
+
+          <div class="section-heading">
+            <h2>Sources</h2>
+          </div>
+          <div id="sourceLinks" class="sources"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
